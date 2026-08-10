@@ -1,0 +1,161 @@
+1. Extract ZIP
+
+Extract:
+
+ASTQA_Enterprise_Test_Suite(3).zip
+
+Misalnya hasilnya:
+
+D:\ASTQA_Enterprise_Test_Suite
+
+Struktur utamanya harus seperti:
+
+ASTQA_Enterprise_Test_Suite
+│
+├── server.js
+├── package.json
+├── package-lock.json
+├── .env.test
+├── config
+│   └── jest.config.js
+├── public
+│   └── index.html
+├── test_data
+├── tests
+│   ├── unit
+│   ├── integration
+│   ├── e2e
+│   └── performance
+└── node_modules
+2. Buka folder di VS Code
+
+Di terminal VS Code:
+
+cd D:\ASTQA_Enterprise_Test_Suite
+
+Cek:
+
+dir
+
+Pastikan ada:
+
+server.js
+package.json
+tests
+public
+3. Install dependency
+
+Jalankan:
+
+npm install
+
+Kalau berhasil, lanjut.
+
+4. Jalankan aplikasi
+
+Project ini tidak memiliki script start di package.json, jadi jalankan langsung:
+
+node server.js
+
+Kalau berhasil, akan muncul:
+
+🚀 ASTQA Enterprise Server Berhasil Dijalankan!
+🌐 Web Dashboard : http://localhost:3000
+🔌 Auth Endpoint  : http://localhost:3000/api/v1/auth/login
+Kemudian buka browser:
+
+http://localhost:3000
+
+Kamu akan melihat ASTQA Enterprise Dashboard.
+
+5. Menjalankan Unit Test
+
+Buka terminal baru, jangan matikan server jika ingin melakukan pengujian terhadap server.
+
+Jalankan:
+
+npm run test:unit
+
+Test yang dijalankan berasal dari:
+
+tests/unit/
+├── auth.unit.test.js
+└── transaction.unit.test.js
+6. Menjalankan Integration Test
+
+Jalankan:
+
+npm run test:integration
+
+File:
+
+tests/integration/api.integration.test.js
+7. Menjalankan SEMUA Jest Test
+
+Kalau ingin menjalankan seluruh unit + integration test:
+
+npm test
+
+Karena konfigurasi Jest kamu mengaktifkan coverage, hasilnya juga akan dibuat di:
+
+reports/
+└── coverage/
+
+dan laporan HTML:
+8. Menjalankan test dengan coverage
+
+Bisa juga:
+
+npm run test:coverage
+
+Hasilnya:
+
+reports/coverage/
+
+Buka:
+
+reports/coverage/lcov-report/index.html
+
+di browser untuk melihat laporan coverage secara visual.
+9. Menjalankan Cypress E2E
+
+Untuk menjalankan End-to-End Test:
+
+Pastikan server masih hidup:
+
+node server.js
+
+Kemudian terminal kedua:
+
+npm run test:cypress
+
+Test berada di:
+
+tests/e2e/dashboard.e2e.cy.js
+
+Kalau ingin membuka Cypress secara GUI:
+
+npm run test:cypress:open
+
+Kemudian pilih test:
+dashboard.e2e.cy.js
+10. Load Testing dengan JMeter
+
+File JMeter kamu berada di:
+
+tests/performance/ASTQA_Load_Test.jmx
+
+Kalau JMeter sudah terinstall, dari CMD/PowerShell:
+
+jmeter -t tests\performance\ASTQA_Load_Test.jmx
+
+Atau mode command line:
+
+jmeter -n -t tests\performance\ASTQA_Load_Test.jmx
+
+Pastikan server masih berjalan:
+
+node server.js
+karena JMeter akan mengakses:
+
+http://localhost:3000
